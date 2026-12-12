@@ -19,7 +19,7 @@ Stecken Sie Schaltungen zusammen, die die unten aufgeführten Aufgaben erfüllen
 
 + Zwei Lämpchen sollen unabhängig voneinander ein- und ausgeschaltet werden können.
 
-+ In einem Zimmer soll die Deckenbeleuchtung an zwei Stellen unabhängig von einander ein- und ausgeschaltet werden können. 
++ In einem Zimmer soll die Deckenbeleuchtung an zwei Stellen unabhängig von einander ein- und ausgeschaltet werden können.
 
 + _Schwieriger!_ In einem Zimmer muss an mindestens 3 Stellen die einzige Lampe ein- und ausgeschaltet werden können. Für diese Schaltung brauchen Sie einen speziellen Schalter, den Sie vorne beziehen müssen.
 
@@ -32,14 +32,14 @@ Elektrische Einrichtungen oder elektronische Schaltungen sind in der Regel sehr 
   //row-gutter: 2em,
   [
     #circuit({
-      import zap: wire
+      import ohmage: wire
 
       wire((0, 0), (4, 0))
     })
   ],
   [
     #circuit({
-      import zap: wire
+      import ohmage: wire
 
       wire((0, 0), (4, 0))
       wire((2, -.5), (2, .5))
@@ -47,24 +47,25 @@ Elektrische Einrichtungen oder elektronische Schaltungen sind in der Regel sehr 
   ],
   [
     #circuit({
-      import zap: node, wire
+      import ohmage: node, wire
 
-      node("a", (2,0))
+      node("a", (2, 0))
       wire((0, 0), (4, 0))
       wire((2, -.5), (2, .5))
     })
   ],
   [
     #circuit({
-      import zap: lamp
+      import ohmage: lamp
 
       lamp("b", (0, 0), (4, 0))
     })
   ],
+
   align(top)[Leitung], [Kreuzung ohne \ Kontakt], [Kreuzung mit \ Kontakt], align(top)[Lämpchen],
   [
     #circuit({
-      import zap: switch
+      import ohmage: switch
 
       switch("s", (0, 0), (4, 0))
     })
@@ -72,22 +73,36 @@ Elektrische Einrichtungen oder elektronische Schaltungen sind in der Regel sehr 
   ],
   [
     #circuit({
-      import zap: wire
+      import ohmage: spdt, wire
 
-      toggle-switch("s", (2, 0))
-      wire("s.in", (0, 0))
-      wire("s.out1", (rel: (1.6, 0)))
-      wire("s.out2", (rel: (1.6, 0)))
+      spdt("s", (2, 0))
+      wire("s.com", (0, 0))
+      wire("s.up", (rel: (1.6, 0)))
+      wire("s.down", (rel: (1.6, 0)))
     })
   ],
   [
     #circuit({
-      import zap: battery
-      
-      battery("bat", (0, 0), (4, 0), cells: 1)
+      import ohmage: cell
+
+      cell("bat", (0, 0), (4, 0))
     })
-  ], [],
-  [Schalter], [Wechselschalter], [Batterie]
+  ],
+  [
+    #circuit({
+      import ohmage: dpdt, wire
+
+      dpdt("s", (2, 0))
+      wire("s.com1", (rel: (-1.6, 0)))
+      wire("s.com2", (rel: (-1.6, 0)))
+      wire("s.up1", (rel: (1.6, 0)))
+      wire("s.up2", (rel: (1.6, 0)))
+      wire("s.down1", (rel: (1.6, 0)))
+      wire("s.down2", (rel: (1.6, 0)))
+    })
+  ],
+
+  [Schalter], [Wechselschalter], [Batterie], [Spezialschalter],
 )
 
 == Experiment
@@ -103,18 +118,19 @@ Die einzelnen Schaltschemen bilden die einzigen zu protokollierenden Daten. Zeic
     gutter: .5cm,
     [
       #circuit({
-        import zap: *
+        import ohmage: *
 
-        battery("b", (0, -1), (0, 1), cells: 1)
-        switch("s", "b.out", (3, 1))
-        lamp("l", "s.out", (3, -1))
-        wire("l.out", (0, -1))
+        cell("b", (0, -.9), (0, .9))
+        switch("s", "b.out", (3, .9))
+        lamp("l", "s.out", (3, -.9))
+        wire("l.out", (0, -.9))
       })
     ],
     [
       Die Leitungen sollen nur waagrecht oder senkrecht verlaufen und sich möglichst nicht überkreuzen. Bei Aufgabe e) ist ein Kreuzen unumgänglich, überall sonst geht es ohne.
-      
+
     ],
-    [], []
+
+    [], [],
   )
 ]

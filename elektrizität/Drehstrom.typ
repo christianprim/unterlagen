@@ -11,7 +11,7 @@
 
 = Drehstrom
 
-In einem Drehstromgenerator sind drei Spulen (oder ein Vielfaches davon) in einer regelmässigen, kreisförmigen Anordnung positioniert. 
+In einem Drehstromgenerator sind drei Spulen (oder ein Vielfaches davon) in einer regelmässigen, kreisförmigen Anordnung positioniert.
 
 #align(center)[
   #cetz.canvas({
@@ -52,14 +52,35 @@ In einem Drehstromgenerator sind drei Spulen (oder ein Vielfaches davon) in eine
     // Diagramm
     scope({
       translate(x: 5, y: -2.5)
-      set-style(axes: (overshoot: 15pt, shared-zero: false, stroke: 0.5pt, tick: (stroke: 0.5pt), x: (mark: (end: "barbed")), y: (mark: (end: "barbed"))), stroke: 0.5pt)
+      set-style(
+        axes: (
+          overshoot: 15pt,
+          shared-zero: false,
+          stroke: 0.5pt,
+          tick: (stroke: 0.5pt),
+          x: (mark: (end: "barbed")),
+          y: (mark: (end: "barbed")),
+        ),
+        stroke: 0.5pt,
+      )
 
-      plot.plot(axis-style: "school-book", size: (7,5), x-tick-step: none, y-tick-step: none, x-label: [$t$], y-label: [$U$], x-ticks: ((2*calc.pi, [$T$]), ), y-ticks: ((1, [$hat(U)$]), ), name: "yt", {
-        plot.add(y => (calc.sin(y)), domain: (0, 2.5*calc.pi), style: (stroke: brown))
-        plot.add(y => (calc.sin(y - 2*calc.pi/3)), domain: (0, 2.5*calc.pi), style: (stroke: black))
-        plot.add(y => (calc.sin(y - 4*calc.pi/3)), domain: (0, 2.5*calc.pi), style: (stroke: gray))
-        plot.add(((0, 0), (2.5*calc.pi, 0)), style: (stroke: blue))
-      })
+      plot.plot(
+        axis-style: "school-book",
+        size: (7, 5),
+        x-tick-step: none,
+        y-tick-step: none,
+        x-label: [$t$],
+        y-label: [$U$],
+        x-ticks: ((2 * calc.pi, [$T$]),),
+        y-ticks: ((1, [$hat(U)$]),),
+        name: "yt",
+        {
+          plot.add(y => (calc.sin(y)), domain: (0, 2.5 * calc.pi), style: (stroke: brown))
+          plot.add(y => (calc.sin(y - 2 * calc.pi / 3)), domain: (0, 2.5 * calc.pi), style: (stroke: black))
+          plot.add(y => (calc.sin(y - 4 * calc.pi / 3)), domain: (0, 2.5 * calc.pi), style: (stroke: gray))
+          plot.add(((0, 0), (2.5 * calc.pi, 0)), style: (stroke: blue))
+        },
+      )
       content((7.2, 5), text(fill: brown)[$L_1$])
       content((7.2, 0.75), text(fill: black)[$L_2$])
       content((7.2, 1.75), text(fill: gray)[$L_3$])
@@ -77,29 +98,41 @@ Ein Ende jeder Induktionsspule wird zu einem gemeinsamen Neutralleiter (#text(fi
   gutter: .5cm,
   [
     #circuit({
-      import zap: node, resistor
+      import ohmage: node, resistor, set-ohmage-style
 
-      cetz.draw.set-style(zap: (scale: (x: .5, y: .5)))
-      
-      node("sternpunkt", (0, 0), stroke: blue, fill: false, label: (content: text(fill: blue)[$N$], anchor: "east"))
-      node("l1", (-180deg, 2), stroke: brown, fill: false, label: (content: text(fill: brown)[$L_1$], anchor: "west"))
-      node("l2", (60deg, 2), stroke: black, fill: false, label: (content: text(fill: black)[$L_2$], anchor: "north-east"))
-      node("l3", (-60deg, 2), stroke: gray, fill: false, label: (content: text(fill: gray)[$L_3$], anchor: "south-east"))
-      
+      set-ohmage-style(scale: (x: .5, y: .5))
+
+      node("sternpunkt", (0, 0), stroke: blue, fill: false, label: (content: text(fill: blue)[$N$], anchor: "east", distance: 10pt))
+      node("l1", (-180deg, 1.8), stroke: brown, fill: false, label: (content: text(fill: brown)[$L_1$], anchor: "west"))
+      node("l2", (60deg, 1.8), stroke: black, fill: false, label: (
+        content: text(fill: black)[$L_2$],
+        anchor: "north-east",
+      ))
+      node("l3", (-60deg, 1.8), stroke: gray, fill: false, label: (
+        content: text(fill: gray)[$L_3$],
+        anchor: "south-east", label-distance: 1pt
+      ))
+
       resistor("r1", "sternpunkt", "l1", u: (content: text(fill: blue)[$qty("230", "V")$], label-distance: 6pt))
-      resistor("r2", "sternpunkt", "l2", u: (content: text(fill: blue)[#rotate(-60deg)[$qty("230", "V")$]], label-distance: 6pt))
-      resistor("r3", "sternpunkt", "l3", u: (content: text(fill: blue)[#rotate(60deg)[$qty("230", "V")$]], label-distance: 6pt))
+      resistor("r2", "sternpunkt", "l2", u: (
+        content: text(fill: blue)[#rotate(-60deg)[$qty("230", "V")$]],
+        label-distance: -4pt,
+      ))
+      resistor("r3", "sternpunkt", "l3", u: (
+        content: text(fill: blue)[#rotate(60deg)[$qty("230", "V")$]],
+        label-distance: -4pt,
+      ))
     })
   ],
   [
     In einer _Sternschaltung_ werden die einzelnen Lasten jeweils zwischen einem Aussenleiter und dem Neutralleiter #text(fill: blue)[$N$] angeschlossen. Dabei liegt an jeder Last eine effektive Spannung von $#text(fill: blue)[$U$]=qty("230", "V")$ an. Sind die Lasten gleichmässig auf die drei Aussenleiter verteilt (symmetrische Belastung), ist die Summe der Ströme Null, und im Neutralleiter fliesst kein Strom:
 
     $
-    #text(fill: brown)[$L_1$] + #text(fill: black)[$L_2$] + #text(fill: gray)[$L_3$] = 0
+      #text(fill: brown)[$L_1$] + #text(fill: black)[$L_2$] + #text(fill: gray)[$L_3$] = 0
     $
 
     Dies lässt sich am zeitlichen Verlauf der Spannungen im Diagramm oben nachvollziehen.
-  ]
+  ],
 )
 
 == Dreieckschaltung
@@ -107,32 +140,61 @@ In einer _Dreieckschaltung_ werden die Lasten direkt zwischen zwei Aussenleitern
 
 #align(center)[
   #circuit({
-    import zap: node, resistor
+    import ohmage: node, resistor, set-ohmage-style
     import cetz-plot: *
 
-    cetz.draw.set-style(zap: (scale: (x: .5, y: .5)))
+    set-ohmage-style(scale: (x: .5, y: .5))
 
     // Schaltschema
-      node("l1", (-180deg, 2), stroke: brown, fill: false, label: (content: text(fill: brown)[$L_1$], anchor: "west"))
-      node("l2", (60deg, 2), stroke: black, fill: false, label: (content: text(fill: black)[$L_2$], anchor: "north-east"))
-      node("l3", (-60deg, 2), stroke: gray, fill: false, label: (content: text(fill: gray)[$L_3$], anchor: "south-east"))
-      
-      resistor("r1", "l1", "l2", u: (content: text(fill: blue)[#rotate(-30deg)[$qty("400", "V")$]], label-distance: 6pt))
-      resistor("r2", "l2", "l3", u: (content: text(fill: blue)[#rotate(-90deg)[$qty("400", "V")$]], label-distance: 6pt))
-      resistor("r3", "l3", "l1", u: (content: text(fill: blue)[#rotate(30deg)[$qty("400", "V")$]], label-distance: 6pt))
+    node("l1", (-180deg, 1.8), stroke: brown, fill: false, label: (content: text(fill: brown)[$L_1$], anchor: "west"))
+    node("l2", (60deg, 1.8), stroke: black, fill: false, label: (content: text(fill: black)[$L_2$], anchor: "north-east"))
+    node("l3", (-60deg, 1.8), stroke: gray, fill: false, label: (content: text(fill: gray)[$L_3$], anchor: "south-east"))
 
+    resistor("r1", "l1", "l2", u: (content: text(fill: blue)[#rotate(-30deg)[#v(3em)#qty("400", "V")]], label-distance: 0pt))
+    resistor("r2", "l2", "l3", u: (content: text(fill: blue)[#rotate(-90deg, qty("400", "V"))], label-distance: -4pt))
+    resistor("r3", "l3", "l1", u: (content: text(fill: blue, rotate(30deg, qty("400", "V"))), label-distance: 0pt))
 
     // Diagramm
     cetz.draw.scope({
       cetz.draw.translate(x: 5.35, y: -2.5)
-      cetz.draw.set-style(axes: (overshoot: 15pt, shared-zero: false, stroke: 0.5pt, tick: (stroke: 0.5pt), x: (mark: (end: "barbed")), y: (mark: (end: "barbed"))), stroke: 0.5pt)
+      cetz.draw.set-style(
+        axes: (
+          overshoot: 15pt,
+          shared-zero: false,
+          stroke: 0.5pt,
+          tick: (stroke: 0.5pt),
+          x: (mark: (end: "barbed")),
+          y: (mark: (end: "barbed")),
+        ),
+        stroke: 0.5pt,
+      )
 
-      plot.plot(axis-style: "school-book", size: (7,5), x-tick-step: none, y-tick-step: none, x-label: [$t$], y-label: [$U$], x-ticks: ((2*calc.pi, [$T$]), ), y-ticks: ((1, [$hat(U)$]), (calc.sqrt(2.99), text(fill: green)[$hat(U)$])), name: "yt", {
-        plot.add(y => (calc.sin(y)), domain: (0, 2.5*calc.pi), style: (stroke: brown))
-        plot.add(y => (calc.sin(y - 2*calc.pi/3)), domain: (0, 2.5*calc.pi), style: (stroke: black))
-        plot.add-fill-between(y => (calc.sin(y)), y => (calc.sin(y - 2*calc.pi/3)), domain: (0, 2.5*calc.pi), style: (stroke: none, fill: haupt-farbe.transparentize(80%)))
-        plot.add(y => (calc.sin(y - 2*calc.pi/3)-calc.sin(y)), domain: (0, 2.5*calc.pi), style: (stroke: haupt-farbe))
-      })
+      plot.plot(
+        axis-style: "school-book",
+        size: (7, 5),
+        x-tick-step: none,
+        y-tick-step: none,
+        x-label: [$t$],
+        y-label: [$U$],
+        x-ticks: ((2 * calc.pi, [$T$]),),
+        y-ticks: ((1, [$hat(U)$]), (calc.sqrt(2.99), text(fill: green)[$hat(U)$])),
+        name: "yt",
+        {
+          plot.add(y => (calc.sin(y)), domain: (0, 2.5 * calc.pi), style: (stroke: brown))
+          plot.add(y => (calc.sin(y - 2 * calc.pi / 3)), domain: (0, 2.5 * calc.pi), style: (stroke: black))
+          plot.add-fill-between(
+            y => (calc.sin(y)),
+            y => (calc.sin(y - 2 * calc.pi / 3)),
+            domain: (0, 2.5 * calc.pi),
+            style: (stroke: none, fill: haupt-farbe.transparentize(80%)),
+          )
+          plot.add(
+            y => (calc.sin(y - 2 * calc.pi / 3) - calc.sin(y)),
+            domain: (0, 2.5 * calc.pi),
+            style: (stroke: haupt-farbe),
+          )
+        },
+      )
       cetz.draw.content((7.2, 4), text(fill: brown)[$L_1$])
       cetz.draw.content((7.2, 1.75), text(fill: black)[$L_2$])
       cetz.draw.content((6.77, 0.75), [$L_2-#text(fill: brown)[$L_1$]$])

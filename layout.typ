@@ -1,6 +1,6 @@
 #import "@preview/showybox:2.0.4": showybox
-#import "@preview/zap:0.6.0" as zap
-#import "@preview/cetz:0.5.2" as cetz
+#import "@preview/ohmage:26.12.6" as ohmage
+#import "@preview/cetz:0.5.3" as cetz
 #import "@preview/unify:0.7.1": add-unit, num, qty, unit
 #import "@preview/cetz-plot:0.1.4" as cetz-plot
 #import "@preview/numbly:0.1.0" as numbly
@@ -131,40 +131,8 @@
 #let beige = rgb("#cfb997")
 
 
-// Zap
-
-#let toggle-switch(name, node, ..params) = {
-  assert(params.pos().len() == 0, message: "ground supports only one node")
-
-  // Drawing function
-  let draw(ctx, position, style) = {
-    zap.interface((-style.width / 2, -0.2), (style.width / 2, 0.2), io: position.len() < 2)
-
-    cetz.draw.anchor("in", (-style.width / 2, 0))
-    cetz.draw.anchor("out1", (style.angle, style.width / 2))
-    cetz.draw.anchor("out2", (-style.angle, style.width / 2))
-
-    cetz.draw.line("in", "out1", stroke: style.stroke)
-  }
-
-  // Symbol call
-  zap.symbol("toggle-switch", name, node, draw: draw, ..params, label: none)
-}
-
-#let init-zap = cetz.draw.set-ctx(ctx => {
-  ctx.style.zap.insert(
-    "toggle-switch",
-    cetz.styles.merge(ctx.style.zap.at("toggle-switch", default: (:)), (
-      scale: auto,
-      stroke: auto,
-      width: .8,
-      angle: 35deg,
-    )),
-  )
-  ctx
-})
-
-#let zap-style = (
+// Ohmage
+#let ohmage-style = (
   scale: (x: 1, y: 1),
   stroke: 0.5pt,
   decoration: (
@@ -176,17 +144,14 @@
     voltage: (
       symbol: none,
       stroke: blue,
-      start: (-.3, .0),
-      end: (.3, .0),
-      center: (0, .2),
+      distance: 1pt,
     ),
   ),
 )
 
-#let circuit(init: zap-style, doc) = zap.circuit({
-  import zap: *
-  init-zap
-  cetz.draw.set-style(zap: init)
+#let circuit(init: ohmage-style, doc) = ohmage.circuit({
+  import ohmage: *
+  set-ohmage-style(..init)
 
   doc
 })
